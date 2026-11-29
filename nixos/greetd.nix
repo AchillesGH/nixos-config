@@ -16,6 +16,7 @@
       };
     };
   };
+  services.speechd.enable = false;
   services.displayManager.sessionPackages = [
     config.home-manager.users.achilles.wayland.windowManager.hyprland.finalPackage
   ];
