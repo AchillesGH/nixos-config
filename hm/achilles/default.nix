@@ -219,6 +219,7 @@
   services.udiskie = {
     enable = true;
     tray = "auto";
+    automount = false;
   };
 
   programs.gpg.enable = true;
