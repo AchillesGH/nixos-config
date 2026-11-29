@@ -89,4 +89,14 @@ in {
   services.udisks2.enable = true;
   services.gvfs.enable = true;
   services.fstrim.enable = true;
+
+  services.udisks2 = {
+    settings = {
+      "mount_options.conf" = {
+        defaults = {
+          defaults = "noexec";
+        };
+      };
+    };
+  };
 }
