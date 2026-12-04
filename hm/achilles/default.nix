@@ -69,6 +69,7 @@
     wl-clipboard
     xhost
     xlsclients
+    heroic
   ];
 
   systemd.user.services.usbguard-notifier = {
