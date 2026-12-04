@@ -2,16 +2,12 @@
   boot = {
     loader.efi.canTouchEfiVariables = true;
 
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages_testing;
     kernelParams = [
       "zswap.enabled=1" # enables zswap
       "zswap.compressor=zstd" # compression algorithm
       "zswap.max_pool_percent=20" # maximum percentage of RAM that zswap is allowed to use
       "zswap.shrinker_enabled=1" # whether to shrink the pool proactively on high memory pressure
-      "quiet"
-      "rd.udev.log_level=3"
-      "rd.systemd.show_status=auto"
-      "fbcon=defer"
     ];
 
     lanzaboote = {
@@ -19,8 +15,8 @@
       pkiBundle = "/var/lib/sbctl";
     };
 
-    consoleLogLevel = 3;
     loader.timeout = 0;
+    loader.systemd-boot.consoleMode = "max";
   };
 
   # Temporary patch for error (graceful, non-blocking) during boot
