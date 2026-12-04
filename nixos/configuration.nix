@@ -56,6 +56,8 @@
   services.flatpak.enable = true;
   services.kmscon.enable = true;
   services.scx-loader.enable = true;
+  services.smartd.enable = true;
+  services.systembus-notify.enable = true;
 
   programs.bat.enable = true;
   programs.fish.enable = true;
@@ -130,4 +132,8 @@
   };
 
   hardware.block.scheduler."nvme[0-9]*" = "kyber";
+  services.smartd = {
+    autodetect = true;
+    notifications.systembus-notify.enable = true;
+  };
 }
