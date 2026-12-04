@@ -6,7 +6,7 @@
 }: {
   boot.extraModprobeConfig = ''
     options cfg80211 ieee80211_regdom=IN
-    options mt76 disable_mlo=Y
+    options mt76 disable_aspm=Y
   '';
   hardware.wirelessRegulatoryDatabase = true;
   networking.hostName = "nixos";
