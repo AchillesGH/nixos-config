@@ -40,7 +40,10 @@
     settings.DefaultZone = "drop"; # drop all traffic by default. NetworkManager sets zones.
 
     zones = {
-      home.services = ["kdeconnect" "mdns"];
+      home.services = [
+        # "kdeconnect"
+        "mdns"
+      ];
     };
   };
   services.avahi = {

@@ -228,5 +228,5 @@
     pinentry.package = pkgs.pinentry-qt;
   };
 
-  services.kdeconnect.enable = true;
+  # services.kdeconnect.enable = true;
 }
