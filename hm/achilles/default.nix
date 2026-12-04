@@ -25,7 +25,7 @@
     exec = "${pkgs.nemo-with-extensions}/bin/nemo";
   };
 
-  home.stateVersion = "26.11";
+  home.stateVersion = "27.05";
   home.packages = with pkgs; [
     apksigner
     android-studio

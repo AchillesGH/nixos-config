@@ -5,7 +5,7 @@
 }: {
   home.username = "confman";
   home.homeDirectory = "/home/confman";
-  home.stateVersion = "26.11";
+  home.stateVersion = "27.05";
 
   imports = [../shared/helix];
 
