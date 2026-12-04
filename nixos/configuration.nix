@@ -98,7 +98,7 @@
   services.kmscon = {
     config = {
       font-size = 22;
-      hwaccel = true;
+      hwaccel = false;
       font-name = "Maple Mono";
     };
     extraOptions = "--term xterm-256color";
