@@ -2,6 +2,8 @@
   boot = {
     loader.efi.canTouchEfiVariables = true;
 
+    initrd.kernelModules = ["xe"];
+
     kernelPackages = pkgs.linuxPackages_testing;
     kernelParams = [
       "zswap.enabled=1" # enables zswap
