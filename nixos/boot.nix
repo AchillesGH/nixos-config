@@ -4,7 +4,7 @@
 
     initrd.kernelModules = ["xe"];
 
-    kernelPackages = pkgs.linuxPackages_testing;
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [
       "zswap.enabled=1" # enables zswap
       "zswap.compressor=zstd" # compression algorithm
