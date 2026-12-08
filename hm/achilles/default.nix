@@ -158,7 +158,7 @@
   #};
 
   stylix.enable = true;
-  stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/circus.yaml";
+  stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/0x96f.yaml";
   stylix.polarity = "dark";
   stylix.targets.gtksourceview.colors.enable = false;
   stylix.overlays.enable = false;
