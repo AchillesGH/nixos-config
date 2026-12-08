@@ -1,4 +1,7 @@
 {...}: {
+  imports = [
+    ./tas2783-alsa-ucm-fix.nix
+  ];
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
