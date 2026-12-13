@@ -168,7 +168,7 @@ bindMSe("C", colorPicker)
 bindMS("V", hl.dsp.window.float({ action = "toggle" }))
 
 hl.bind("ALT + F4", hl.dsp.window.close())
-
+hl.bind("ALT + TAB", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 bindM("F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 bindMS("F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
@@ -192,6 +192,7 @@ bindMe("Escape", "pidof nwg-bar || nwg-bar")
 hl.bind("Print", hl.dsp.exec_cmd("grimblast copysave area " .. grimblast_flags))
 bindMe("Print", "grimblast copysave output " .. grimblast_flags)
 bindMSe("Print", "grimblast copysave active " .. grimblast_flags)
+
 
 hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("term"))
 
