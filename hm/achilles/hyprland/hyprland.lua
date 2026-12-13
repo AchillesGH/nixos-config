@@ -2,19 +2,20 @@ hl.monitor({
     output = "eDP-1",
     mode = "preferred",
     position = "auto",
-    scale = "1",
+    scale = "1.07",
 })
 
 local terminal = "kitty"
 local floating_term_args = "--app-id floatingkitty"
 local floating_term = terminal .. " " .. floating_term_args -- made for potentially different terminal for floating and scratchpad workspaces for future.
 
-local fileManager = "nemo"
-local menu = "rofi -sort -show drun"
-local lock_screen = "hyprlock"
-local clipboard = "rofi -modi clipboard:cliphist-rofi-img -show clipboard -show-icons"
+local np = "noctalia msg panel-toggle "
+local fileManager = "luciole"
+local menu = np .. "launcher"
+local lock_screen = "noctalia msg session lock"
+local clipboard = np .. "clipboard"
 local colorPicker = "hyprpicker -a -n -r"
-local emojiPicker = "rofimoji"
+local emojiPicker = menu .. " '/emo '"
 local grimblast_flags = "-f -n"
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
@@ -248,3 +249,22 @@ hl.window_rule({
 
     no_focus = true,
 })
+
+hl.layer_rule({
+  name = "noctalia-blur",
+  match = {
+    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+  },
+  ignore_alpha = 0.5,
+  blur = true,
+  blur_popups = true,
+})
+hl.layer_rule({
+  name = "noctalia-no-anim",
+  match = {
+    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+  },
+  no_anim = true,
+})
+
+require("noctalia").apply_theme()
