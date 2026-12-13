@@ -9,7 +9,6 @@
   imports = [
     inputs.zen-browser.homeModules.twilight-official
     ./hyprland
-    ./waybar
     ./helix
     ./browsers.nix
     ./user_shell.nix
@@ -50,8 +49,6 @@
     qpdf
     qrtool
     ripgrep-all
-    rofi-bluetooth
-    rofimoji
     usbguard-notifier
     uutils-coreutils-noprefix
     vlc
