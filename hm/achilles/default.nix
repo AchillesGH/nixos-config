@@ -7,23 +7,15 @@
   home.username = "achilles";
   home.homeDirectory = "/home/achilles";
   imports = [
-    inputs.zen-browser.homeModules.beta
-    inputs.stylix.homeModules.stylix
+    inputs.zen-browser.homeModules.twilight-official
     ./hyprland
     ./waybar
-    ./rofi
     ./helix
-    ./notifs.nix
     ./browsers.nix
     ./user_shell.nix
     ./protonvpn.nix
     ./xdg.nix
   ];
-
-  xdg.desktopEntries.nemo = {
-    name = "Nemo";
-    exec = "${pkgs.nemo-with-extensions}/bin/nemo";
-  };
 
   home.stateVersion = "27.05";
   home.packages = with pkgs; [
@@ -46,10 +38,8 @@
     kdePackages.qt6ct
     libreoffice-stable
     libsForQt5.qt5ct
+    luciole
     moodle-dl
-    nemo-emblems
-    nemo-preview
-    nemo-with-extensions
     overskride
     pandoc
     papirus-icon-theme
@@ -95,6 +85,10 @@
   programs.zen-browser = {
     enable = true;
     # setAsDefaultBrowser = true;
+    profiles.default = {
+      name = "Default Profile";
+      path = "s9tjnpzj.Default Profile";
+    };
   };
 
   programs.eza = {
@@ -134,8 +128,10 @@
 
   programs.kitty = {
     enable = true;
+    extraConfig = "
+      include ${config.xdg.configHome}/kitty/themes/noctalia.conf
+    ";
     settings = {
-      shell_integration = "no-cursor";
       cursor_shape = "block";
       cursor_trail = 1;
       background_blur = 1;
@@ -156,52 +152,6 @@
   #    portalPackage = null;
 
   #};
-
-  stylix.enable = true;
-  stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/0x96f.yaml";
-  stylix.polarity = "dark";
-  stylix.targets.gtksourceview.colors.enable = false;
-  stylix.overlays.enable = false;
-  stylix.icons.enable = true;
-  stylix.icons.dark = "Papirus";
-  stylix.icons.light = "Papirus";
-  stylix.icons.package = pkgs.papirus-icon-theme;
-  stylix.targets.zen-browser.enable = false;
-  stylix.targets.btop.enable = true;
-  stylix.targets.qt.enable = true;
-  stylix.image = ./neon_shallows.png;
-  stylix.fonts = {
-    sizes = {
-      desktop = 12;
-      applications = 15;
-      popups = 12;
-      terminal = 13;
-    };
-    serif = {
-      name = "serif";
-    };
-
-    sansSerif = {
-      name = "sans-serif";
-    };
-
-    monospace = {
-      name = "monospace";
-    };
-
-    emoji = {
-      package = pkgs.noto-fonts-color-emoji;
-      name = "Noto Color Emoji";
-    };
-  };
-  stylix = {
-    opacity = {
-      terminal = 0.9;
-      applications = 0.9;
-      desktop = 0.9;
-      popups = 0.9;
-    };
-  };
 
   programs.git = {
     enable = true;
@@ -228,6 +178,8 @@
     enable = true;
     pinentry.package = pkgs.pinentry-qt;
   };
+
+  programs.noctalia.enable = true;
 
   # services.kdeconnect.enable = true;
 }
