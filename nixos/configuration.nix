@@ -131,7 +131,6 @@
     ];
   };
 
-  hardware.block.scheduler."nvme[0-9]*" = "kyber";
   services.smartd = {
     autodetect = true;
     notifications.systembus-notify.enable = true;
