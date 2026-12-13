@@ -8,7 +8,10 @@
     };
   });
 in {
-  environment.sessionVariables.ALSA_CONFIG_UCM2 = "${latest-ucm}/share/alsa/ucm2";
-  systemd.user.services.wireplumber.environment.ALSA_CONFIG_UCM2 = "${latest-ucm}/share/alsa/ucm2";
-  systemd.user.services.pipewire.environment.ALSA_CONFIG_UCM2 = "${latest-ucm}/share/alsa/ucm2";
+  system.replaceDependencies.replacements = [
+    {
+      original = pkgs.alsa-ucm-conf;
+      replacement = latest-ucm;
+    }
+  ];
 }
