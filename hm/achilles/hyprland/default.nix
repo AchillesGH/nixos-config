@@ -4,56 +4,38 @@
   pkgs,
   ...
 }: {
-  imports = [
-    ./hypridle.nix
-  ];
-  services.hyprpolkitagent.enable = true;
-  programs.hyprlock = {
-    enable = true;
-    settings = {
-      auth = {
-        fingerprint = {
-          enabled = true;
-        };
+  programs.noctalia.systemd.enable = true;
+  programs.noctalia.settings = {
+    shell = {
+      polkit_agent = true;
+      panel = {
+        open_near_click_control_center = true;
+        control_center_placement = "floating";
+        control_center_position = "auto";
+        transparency_mode = "glass";
       };
-      label = [
-        {
-          monitor = "";
-          text = "$TIME";
-          color = "rgba(200, 200, 200, 1.0)";
-          font_size = 64;
-          position = "0, 100";
-          halign = "center";
-          valign = "center";
-        }
-
-        {
-          monitor = "";
-          text = "$FPRINTPROMPT";
-          color = "rgba(200, 200, 200, 1.0)";
-          font_size = 24;
-          position = "0, 0";
-          halign = "center";
-          valign = "top";
-        }
-      ];
+    };
+    wallpaper = {
+    };
+    bar = {
+      default = {
+        margin_ends = 0;
+        concave_edge_corners = true;
+        background_opacity = 0.7;
+        radius_top_left = 0;
+        radius_top_right = 0;
+        font_scale = 1.25;
+      };
+    };
+    theme = {
+      templates = {
+        enable_builtin_templates = true;
+        enable_community_templates = true;
+        builtin_ids = ["kitty" "helix" "hyprland" "gtk3" "gtk4" "qt" "luciole"];
+        community_ids = ["zen-browser"];
+      };
     };
   };
-
-  services.cliphist = {
-    enable = true;
-
-    systemdTargets = ["graphical-session.target"];
-
-    extraOptions = [
-      "-max-dedupe-search"
-      "10"
-      "-max-items"
-      "500"
-    ];
-    allowImages = true;
-  };
-
   services.hyprpaper = {
     enable = true;
     settings = {
@@ -89,7 +71,7 @@
       ${builtins.readFile ./hyprland.lua}
       hl.permission({ binary = "${lib.getExe pkgs.grim}", type = "screencopy", mode = "allow" })
       hl.permission({ binary = "${lib.getExe pkgs.hyprpicker}", type = "screencopy", mode = "allow" })
-      hl.permission({ binary = [[${lib.escapeRegex (lib.getExe config.programs.hyprlock.package)}]], type = "screencopy", mode = "allow" })
+      hl.permission({ binary = "${pkgs.noctalia}/bin/.noctalia-wrapped", type = "screencopy", mode = "allow" })
       hl.permission({ binary = [[${pkgs.xdg-desktop-portal-hyprland}/libexec/\.xdg-desktop-portal-hyprland-wrapped]], type = "screencopy", mode = "allow" })
     '';
   };
