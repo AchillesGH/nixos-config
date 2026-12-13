@@ -6,6 +6,9 @@
   imports = [../../shared/helix];
   programs.helix = {
     extraPackages = with pkgs; [ruff vscode-langservers-extracted matlab-language-server clang-tools asm-lsp gopls];
+
+    settings.theme = "noctalia";
+
     languages.language = [
       {
         name = "c";
