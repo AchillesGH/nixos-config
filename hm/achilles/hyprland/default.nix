@@ -8,14 +8,45 @@
   programs.noctalia.settings = {
     shell = {
       polkit_agent = true;
+      launch_apps_as_systemd_services = false;
+      launch_apps_custom_command = "uwsm-app -- $CMD";
       panel = {
         open_near_click_control_center = true;
         control_center_placement = "floating";
         control_center_position = "auto";
         transparency_mode = "glass";
       };
+      screenshot = {
+        save_to_file = true;
+        directory = "${config.xdg.userDirs.pictures}/Screenshots";
+        format = "jxl";
+        quality = 100;
+      };
+    };
+    lockscreen = {
+      transition = ["crt" "melt"];
     };
     wallpaper = {
+    };
+    idle = {
+      behavior = {
+        lock = {
+          enabled = true;
+          action = "lock";
+          timeout = 300;
+        };
+
+        screen-off = {
+          enabled = true;
+          action = "screen_off";
+          timeout = 660;
+        };
+        suspend = {
+          enabled = true;
+          action = "lock_then_suspend";
+          timeout = 900;
+        };
+      };
     };
     bar = {
       default = {
@@ -25,14 +56,20 @@
         radius_top_left = 0;
         radius_top_right = 0;
         font_scale = 1.25;
+        start = ["launcher" "workspaces" "active_window"];
+        end = ["privacy" "tray" "sysmon" "notifications" "network" "bluetooth" "volume" "brightness" "battery" "session"];
       };
     };
     theme = {
       templates = {
         enable_builtin_templates = true;
         enable_community_templates = true;
-        builtin_ids = ["kitty" "helix" "hyprland" "gtk3" "gtk4" "qt" "luciole"];
+        builtin_ids = ["kitty" "helix" "hyprland" "gtk3" "gtk4" "qt" "luciole" "btop" "steam"];
         community_ids = ["zen-browser"];
+        user.starship = {
+          input_path = "$XDG_CONFIG_HOME/noctalia/templates/starship.toml";
+          output_path = "$XDG_CONFIG_HOME/starship.toml";
+        };
       };
     };
   };
