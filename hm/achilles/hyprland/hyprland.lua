@@ -18,7 +18,7 @@ local colorPicker = "hyprpicker -a -n -r"
 local emojiPicker = menu .. " '/emo '"
 local grimblast_flags = "-f -n"
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
-
+local uwsm = "uwsm-app -- ";
 local function bindM(keys, dsp, opts)
     hl.bind("SUPER + " .. keys, dsp, opts)
 end
@@ -66,6 +66,9 @@ hl.config({
     animations = {
         enabled = true,
     },
+    xwayland = {
+        force_zero_scaling = true
+    };
 })
 
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
@@ -156,8 +159,8 @@ hl.device({
     name = "epic-mouse-v1",
     sensitivity = -0.5,
 })
-bindMe("Q", terminal)
-bindMe("E", fileManager)
+bindMe("Q", uwsm .. terminal)
+bindMe("E", uwsm .. fileManager)
 bindMe("SPACE", menu)
 bindMe("L", lock_screen)
 bindMe("V", clipboard)
@@ -184,14 +187,13 @@ for i = 1, 10 do
     bindMS(key, hl.dsp.window.move({ workspace = i }))
 end
 
-bindMSe("Q", floating_term)
+bindMSe("Q", uwsm .. floating_term)
 
-bindMe("Escape", "pidof nwg-bar || nwg-bar")
 
 -- Screenshotting
-hl.bind("Print", hl.dsp.exec_cmd("grimblast copysave area " .. grimblast_flags))
-bindMe("Print", "grimblast copysave output " .. grimblast_flags)
-bindMSe("Print", "grimblast copysave active " .. grimblast_flags)
+hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+bindMe("Print", "noctalia msg screenshot-fullscreen ")
+bindMSe("Print", "noctalia msg screenshot-window")
 
 
 hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("term"))
@@ -257,6 +259,7 @@ hl.window_rule({
 
     no_focus = true,
 })
+
 
 hl.layer_rule({
   name = "noctalia-blur",

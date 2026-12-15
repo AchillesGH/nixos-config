@@ -29,8 +29,6 @@
     exiftool
     gcr_3
     ghostscript
-    grimblast
-    hyprpicker
     imagemagick
     impala
     kdePackages.isoimagewriter
