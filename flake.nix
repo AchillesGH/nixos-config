@@ -11,10 +11,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    stylix = {
-      url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,7 +23,6 @@
   outputs = inputs @ {
     nixpkgs,
     home-manager,
-    stylix,
     lanzaboote,
     zen-browser,
     sops-nix,
