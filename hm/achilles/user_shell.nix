@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
@@ -16,7 +20,7 @@
     enable = true;
     settings = {
       format = ''
-        [░▒▓](fg:white)[  ](bg:white fg:base00)[▶](bg:magenta fg:white)$directory[](fg:magenta bg:orange)$git_branch$git_status[](fg:orange)
+        [░▒▓](fg:{{ colors.primary.default.hex }})[  ](bg:{{ colors.primary.default.hex }} fg:{{ colors.on_primary.default.hex }})[](fg:{{ colors.primary.default.hex }} bg:{{ colors.tertiary.default.hex }})[ $directory ](fg:{{ colors.on_tertiary.default.hex }} bg:{{ colors.tertiary.default.hex }})[](bg:{{ colors.secondary.default.hex }} fg:{{ colors.tertiary.default.hex }})[$git_branch$git_status](fg:{{ colors.on_secondary.default.hex }} bg:{{ colors.secondary.default.hex }})[](fg:{{ colors.secondary.default.hex }})
         $character'';
 
       right_format = "$c $rust $python $cmd_duration $status $time";
@@ -32,10 +36,12 @@
         truncation_symbol = "…/";
         read_only = "";
         substitutions = {
-          "Documents" = "󰈙 ";
-          "Downloads" = " ";
-          "Music" = " ";
-          "Pictures" = " ";
+          "Documents" = "󰈙";
+          "Downloads" = "";
+          "Music" = "";
+          "Pictures" = "";
+          "Videos" = "";
+          "Desktop" = "";
         };
       };
 
@@ -81,7 +87,7 @@
       };
     };
   };
-
+  home.file."${config.programs.starship.configPath}".target = ".config/noctalia/templates/starship.toml";
   programs.fastfetch = {
     enable = true;
     settings = {
