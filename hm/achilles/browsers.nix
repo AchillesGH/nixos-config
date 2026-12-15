@@ -1,5 +1,6 @@
 {pkgs, ...}: {
   programs.firefox.enable = true;
+  programs.librewolf.enable = true;
   programs.firefox.package = pkgs.firefox-bin.override {
     cfg = {
       speechSynthesisSupport = false;
