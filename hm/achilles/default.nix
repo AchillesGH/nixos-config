@@ -91,8 +91,13 @@
     enableFishIntegration = true;
   };
 
-  programs.btop.enable = true;
-
+  programs.btop = {
+    enable = true;
+    settings = {
+      theme_background = false;
+      color_theme = "noctalia";
+    };
+  };
   home.pointerCursor = {
     gtk.enable = true;
     enable = true;
