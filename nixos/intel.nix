@@ -12,8 +12,14 @@
       intel-media-driver
       vpl-gpu-rt
       intel-compute-runtime
+      level-zero
     ];
   };
+
+  environment.systemPackages = with pkgs; [
+    onnxruntime
+    openvino
+  ];
 
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD"; # Prefer the modern iHD backend
