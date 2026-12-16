@@ -19,6 +19,10 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    gaze = {
+      url = "github:GunduLabs/gaze";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = inputs @ {
     nixpkgs,
@@ -26,6 +30,7 @@
     lanzaboote,
     zen-browser,
     sops-nix,
+    gaze,
     ...
   }: let
     system = "x86_64-linux";
@@ -38,6 +43,7 @@
         sops-nix.nixosModules.sops
         lanzaboote.nixosModules.lanzaboote
         home-manager.nixosModules.home-manager
+        gaze.nixosModules.default
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
