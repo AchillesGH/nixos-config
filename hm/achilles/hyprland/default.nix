@@ -73,24 +73,7 @@
       };
     };
   };
-  services.hyprpaper = {
-    enable = true;
-    settings = {
-      splash = false;
-      wallpaper = [
-        {
-          monitor = "";
-          fit_mode = "fill";
-        }
-      ];
-    };
-  };
 
-  systemd.user.services = {
-    cliphist.Service.Slice = "background.slice";
-    cliphist-images.Service.Slice = "background.slice";
-    hyprpaper.Service.Slice = "background.slice";
-  };
   systemd.user.services.kdeconnect.Service.Environment = lib.mkForce ""; # fix for upstream issue where env is reset breaking `run command`.
 
   xdg.portal = {
