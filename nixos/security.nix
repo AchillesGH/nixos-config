@@ -11,17 +11,49 @@
     enablePam = false;
   };
 
-  services.howdy.enable = true;
-  security.pam.howdy.enable = false; # force disable howdy by default for all PAM configurations
-  security.pam.services.hyprlock.howdy = {
+  services.gaze = {
     enable = true;
-    control = "sufficient";
+    gui.enable = true;
+    mutableConfig = false;
+    settings = {
+      inference = {
+        execution_provider = "openvino";
+        device = "npu";
+      };
+      security.level = "high";
+      auth = {
+        require_attention = true;
+      };
+      cameras = {
+        rgb = "primary";
+        ir = "/dev/video2";
+        emitter_enabled = true;
+      };
+      liveness = {
+        enabled = true;
+        ir_model = true;
+        ir_threshold = 0.85;
+        threshold = 0.85;
+      };
+    };
   };
-  security.pam.services.login.howdy = {
+  systemd.services.gazed = {
+    environment = {
+      ORT_DYLIB_PATH = "${pkgs.onnxruntime}/lib/libonnxruntime.so";
+      LD_LIBRARY_PATH = "${
+        lib.makeLibraryPath [
+          pkgs.onnxruntime
+          pkgs.openvino
+          pkgs.level-zero
+          pkgs.tbb
+        ]
+      }:/run/opengl-driver/lib";
+    };
+  };
+  security.pam.services.login.gaze = {
     enable = true;
-    control = "sufficient";
+    simultaneous = true;
   };
-  security.pam.services.doas.fprintAuth = true;
 
   boot.kernelParams = [
     "slab_nomerge"
