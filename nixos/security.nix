@@ -15,6 +15,9 @@
     enable = true;
     gui.enable = true;
     mutableConfig = false;
+    pam = {
+      defaultServices = ["login"];
+    };
     settings = {
       inference = {
         execution_provider = "openvino";
@@ -50,11 +53,6 @@
       }:/run/opengl-driver/lib";
     };
   };
-  security.pam.services.login.gaze = {
-    enable = true;
-    simultaneous = true;
-  };
-
   boot.kernelParams = [
     "slab_nomerge"
     "init_on_free=1"
