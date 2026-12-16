@@ -7,6 +7,7 @@
   programs.noctalia.systemd.enable = true;
   programs.noctalia.settings = {
     shell = {
+      screen_time_enabled = true;
       polkit_agent = true;
       launch_apps_as_systemd_services = false;
       launch_apps_custom_command = "uwsm-app -- $CMD";
