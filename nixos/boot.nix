@@ -11,6 +11,9 @@
       "zswap.max_pool_percent=20" # maximum percentage of RAM that zswap is allowed to use
       "zswap.shrinker_enabled=1" # whether to shrink the pool proactively on high memory pressure
     ];
+    initrd.luks.devices."cryptroot" = {
+      crypttabExtraOpts = ["tpm2-device=auto" "tpm2-measure-pcr=yes"];
+    };
 
     lanzaboote = {
       enable = true;
